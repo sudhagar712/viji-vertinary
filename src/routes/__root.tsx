@@ -12,6 +12,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { LoadingScreen } from "../components/site/LoadingScreen";
+import { FloatingActions } from "../components/site/FloatingActions";
 
 function NotFoundComponent() {
   return (
@@ -79,10 +81,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Vige.Dr" },
-      { name: "description", content: "Vige.Dr — veterinary science meets decentralised technology." },
+      {
+        name: "description",
+        content: "Vige.Dr — veterinary science meets decentralised technology.",
+      },
       { name: "author", content: "Vige.Dr" },
       { property: "og:title", content: "Vige.Dr" },
-      { property: "og:description", content: "Vige.Dr — veterinary science meets decentralised technology." },
+      {
+        property: "og:description",
+        content: "Vige.Dr — veterinary science meets decentralised technology.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -125,8 +133,10 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <LoadingScreen />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <FloatingActions />
     </QueryClientProvider>
   );
 }

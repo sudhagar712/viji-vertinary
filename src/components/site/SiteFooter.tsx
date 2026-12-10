@@ -15,6 +15,7 @@ export function SiteFooter() {
             width={584}
             height={523}
             loading="lazy"
+            decoding="async"
           />
           <p className="mx-auto mt-4 max-w-xs text-sm text-muted-foreground md:mx-0">
             Modernising global pet data management with veterinary science and Web3.

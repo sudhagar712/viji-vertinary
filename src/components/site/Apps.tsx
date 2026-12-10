@@ -30,7 +30,7 @@ export function Apps() {
             onMouseMove={onMove}
             onMouseLeave={reset}
             style={{ rotateX: rx, rotateY: ry }}
-            className="glass-card relative overflow-hidden rounded-[2rem] px-6 py-10 text-center [transform-style:preserve-3d] sm:p-10 md:p-16"
+            className="glass-card relative overflow-hidden rounded-[2rem] px-6 py-10 text-center [transform-style:preserve-3d] sm:p-10 md:p-16 will-change-transform transform-gpu"
           >
             <motion.div
               aria-hidden

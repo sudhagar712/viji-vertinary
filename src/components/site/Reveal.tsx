@@ -1,7 +1,8 @@
 import { motion, type Variants } from "motion/react";
 import type { ReactNode } from "react";
 
-const ease = [0.22, 1, 0.36, 1] as const;
+// Snappy, high-performance cubic-bezier ease for butter-smooth 60/120fps motion
+const ease = [0.16, 1, 0.3, 1] as const;
 
 export function Reveal({
   children,
@@ -15,10 +16,11 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.9, delay, ease }}
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.05 }}
+      transition={{ duration: 0.55, delay, ease }}
+      style={{ willChange: "transform, opacity" }}
     >
       {children}
     </motion.div>
@@ -27,11 +29,12 @@ export function Reveal({
 
 const container: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
+  show: { transition: { staggerChildren: 0.06, delayChildren: 0.04 } },
 };
+
 const item: Variants = {
-  hidden: { opacity: 0, y: 28, scale: 0.97 },
-  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.7, ease } },
+  hidden: { opacity: 0, y: 18, scale: 0.98 },
+  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.45, ease } },
 };
 
 export function Stagger({
@@ -50,7 +53,7 @@ export function Stagger({
       variants={container}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, margin: "-40px" }}
+      viewport={{ once: true, amount: 0.05 }}
     >
       {children}
     </Comp>
@@ -68,13 +71,13 @@ export function StaggerItem({
 }) {
   const Comp = as === "li" ? motion.li : motion.div;
   return (
-    <Comp className={className} variants={item}>
+    <Comp className={className} variants={item} style={{ willChange: "transform, opacity" }}>
       {children}
     </Comp>
   );
 }
 
-/** Splits text into words that rise from behind a mask, one after another. */
+/** Splits text into words that rise swiftly and crisply into view. */
 export function WordReveal({
   text,
   className,
@@ -89,7 +92,10 @@ export function WordReveal({
   const words = text.split(" ");
   const trigger = animateOnMount
     ? { animate: "show" as const }
-    : { whileInView: "show" as const, viewport: { once: true, margin: "-40px" } };
+    : {
+        whileInView: "show" as const,
+        viewport: { once: true, amount: 0.05 },
+      };
   return (
     <motion.span
       className={className}
@@ -97,16 +103,20 @@ export function WordReveal({
       {...trigger}
       variants={{
         hidden: {},
-        show: { transition: { staggerChildren: 0.08, delayChildren: delay } },
+        show: { transition: { staggerChildren: 0.045, delayChildren: delay } },
       }}
     >
       {words.map((w, i) => (
         <span key={i} className="inline-block overflow-hidden pb-[0.12em] align-bottom">
           <motion.span
-            className="inline-block"
+            className="inline-block will-change-transform"
             variants={{
-              hidden: { y: "110%", rotate: 4 },
-              show: { y: "0%", rotate: 0, transition: { duration: 0.9, ease } },
+              hidden: { y: "110%", rotate: 3 },
+              show: {
+                y: "0%",
+                rotate: 0,
+                transition: { duration: 0.48, ease },
+              },
             }}
           >
             {w}

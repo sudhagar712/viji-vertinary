@@ -38,13 +38,13 @@ export function SiteHeader() {
   return (
     <>
       <motion.header
-        initial={{ y: -40, opacity: 0 }}
+        initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-all duration-500",
+          "fixed inset-x-0 top-0 z-50 transition-all duration-300 will-change-transform transform-gpu",
           scrolled || open
-            ? "border-b border-border bg-background/75 py-3 backdrop-blur-xl"
+            ? "border-b border-border bg-background/80 py-3 backdrop-blur-xl shadow-sm"
             : "py-5 md:py-6",
         )}
       >
@@ -58,9 +58,10 @@ export function SiteHeader() {
             <img
               src={logo}
               alt="Vige.Dr logo"
-              className="h-10 w-auto md:h-12"
+              className="h-10 w-auto md:h-12 object-contain"
               width={584}
               height={523}
+              decoding="async"
             />
           </Link>
           <nav className="hidden items-center gap-9 md:flex">
@@ -114,16 +115,16 @@ export function SiteHeader() {
             initial={{ clipPath: "circle(0% at 92% 6%)" }}
             animate={{ clipPath: "circle(150% at 92% 6%)" }}
             exit={{ clipPath: "circle(0% at 92% 6%)" }}
-            transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="pointer-events-none absolute -right-24 bottom-10 h-72 w-72 rounded-full bg-primary/30 blur-[100px]" />
+            <div className="pointer-events-none absolute -right-24 bottom-10 h-72 w-72 rounded-full bg-primary/25 blur-[80px]" />
             <nav className="relative flex flex-col">
               {nav.map((n, i) => (
                 <motion.div
                   key={n.hash}
-                  initial={{ opacity: 0, y: 40 }}
+                  initial={{ opacity: 0, y: 25 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.25 + i * 0.07, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ delay: 0.1 + i * 0.04, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                   className="border-b border-border"
                 >
                   <Link
@@ -140,9 +141,9 @@ export function SiteHeader() {
             </nav>
             <motion.div
               className="relative mt-auto space-y-5"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.6 }}
+              transition={{ delay: 0.3, duration: 0.4 }}
             >
               <Button asChild variant="hero" size="xl" className="w-full">
                 <a href={DEVELOPER_PROFILE_URL} target="_blank" rel="noopener noreferrer">

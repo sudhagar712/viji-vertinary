@@ -41,6 +41,8 @@ export function About() {
                     src={logo}
                     alt=""
                     aria-hidden
+                    loading="lazy"
+                    decoding="async"
                     className="relative h-full w-full object-contain"
                   />
                 </div>

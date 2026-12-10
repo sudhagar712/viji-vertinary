@@ -90,9 +90,10 @@ export function VideoSlider() {
                     src={v.thumbnail}
                     alt=""
                     loading="lazy"
+                    decoding="async"
                     width={1280}
                     height={720}
-                    className="h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-105"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 transform-gpu"
                   />
                   <div className="absolute inset-0 bg-[linear-gradient(to_top,var(--background)_5%,transparent_65%)]" />
                   <span className="absolute top-[38%] left-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center sm:top-1/2 sm:h-20 sm:w-20 rounded-full bg-gradient-primary text-primary-foreground shadow-glow transition-transform duration-500 group-hover:scale-110">
@@ -159,7 +160,18 @@ export function VideoSlider() {
           <DialogTitle className="sr-only">{open?.title}</DialogTitle>
           {open && (
             <div className="aspect-video w-full bg-background">
-              {open.youtubeId ? (
+              {open.videoSrc ? (
+                <video
+                  src={open.videoSrc}
+                  controls
+                  autoPlay
+                  playsInline
+                  className="h-full w-full object-contain bg-black"
+                >
+                  <track kind="captions" />
+                  Your browser does not support the video tag.
+                </video>
+              ) : open.youtubeId ? (
                 <iframe
                   className="h-full w-full"
                   src={`https://www.youtube.com/embed/${open.youtubeId}?autoplay=1&rel=0`}
